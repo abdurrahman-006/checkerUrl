@@ -1,6 +1,4 @@
 ## UML Class Diagram
-@startuml
-skinparam classAttributeIconSize 0
 
 package "com.mycompany.transactionfrauddetection" {
     class Main {
@@ -161,6 +159,5 @@ package "com.mycompany.transactionfrauddetection.ui" {
 Main ..> TransactionFileManager : creates
 Main ..> FraudDetectionEngine : creates
 Main ..> FraudDashboardView : creates
-@enduml
     Main --> FraudDashboardView : initializes
     FraudDashboardView ..> FraudAlert : displays
