@@ -7,8 +7,6 @@ classDiagram
         + start(primaryStage: Stage): void
         + main(args: String[]): void
     }
-
-package "com.mycompany.transactionfrauddetection.model" {
     class Transaction {
         - transactionId: String
         - accountId: String
@@ -60,9 +58,7 @@ package "com.mycompany.transactionfrauddetection.model" {
 
     FraudAlert +-- Severity
     Account "1" o-- "*" Transaction : recentTransactions
-}
 
-package "com.mycompany.transactionfrauddetection.rules" {
     interface FraudRule {
         + evaluate(tx: Transaction, acc: Account): double
     }
@@ -94,9 +90,7 @@ package "com.mycompany.transactionfrauddetection.rules" {
     FraudRule <|.. HighAmountRule
     FraudRule <|.. LocationMismatchRule
     FraudRule <|.. VelocityRule
-}
 
-package "com.mycompany.transactionfrauddetection.service" {
     class FraudDetectionEngine {
         - rules: List<FraudRule>
         + FraudDetectionEngine()
@@ -112,9 +106,7 @@ package "com.mycompany.transactionfrauddetection.service" {
     FraudDetectionEngine ..> Transaction
     FraudDetectionEngine ..> Account
     FraudDetectionEngine ..> FraudAlert
-}
 
-package "com.mycompany.transactionfrauddetection.io" {
     class InvalidTransactionException {
         + InvalidTransactionException(message: String)
         + InvalidTransactionException(message: String, cause: Throwable)
@@ -131,9 +123,7 @@ package "com.mycompany.transactionfrauddetection.io" {
     TransactionFileManager ..> Account
     TransactionFileManager ..> Transaction
     TransactionFileManager ..> FraudAlert
-}
 
-package "com.mycompany.transactionfrauddetection.ui" {
     class FraudDashboardView {
         - fileManager: TransactionFileManager
         - engine: FraudDetectionEngine
@@ -155,7 +145,6 @@ package "com.mycompany.transactionfrauddetection.ui" {
     FraudDashboardView --> FraudDetectionEngine
     FraudDashboardView o-- "*" FraudAlert
     FraudDashboardView o-- "*" Account
-}
 
 Main ..> TransactionFileManager : creates
 Main ..> FraudDetectionEngine : creates
