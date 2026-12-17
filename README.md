@@ -2,6 +2,7 @@
 
 ```mermaid
 classDiagram
+
 package "com.mycompany.transactionfrauddetection" {
     class Main {
         + start(primaryStage: Stage): void
