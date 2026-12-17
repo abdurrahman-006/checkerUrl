@@ -3,12 +3,10 @@
 ```mermaid
 classDiagram
 
-package "com.mycompany.transactionfrauddetection" {
     class Main {
         + start(primaryStage: Stage): void
         + main(args: String[]): void
     }
-}
 
 package "com.mycompany.transactionfrauddetection.model" {
     class Transaction {
